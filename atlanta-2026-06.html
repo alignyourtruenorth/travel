@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlanta · JUN 25–28 · 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #faf8f4;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #1a3a5f 0%, #2d5f8a 30%, #c9a84c 70%, #c47a3a 100%);
+    padding: 2.5rem 1.5rem 3rem;
+    text-align: center;
+    color: white;
+  }
+  .hero-dates {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 0.75rem;
+  }
+  .hero-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 200;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .hero-names {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+  }
+  .hero-pills {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+
+  /* ── ALERTS ── */
+  .alerts-section {
+    padding: 1.5rem 1.5rem 0;
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 600px) { .alerts-section { grid-template-columns: 1fr; } }
+  .departure-alert {
+    background: #fff8e6;
+    border-left: 4px solid #c9a84c;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+  }
+  .departure-alert.red {
+    background: #fff2f2;
+    border-left-color: #e05c5c;
+  }
+  .departure-alert-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c9a84c;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .departure-alert.red .departure-alert-title { color: #e05c5c; }
+  .departure-alert-time {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .departure-alert-sub {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.2rem;
+    line-height: 1.4;
+  }
+
+  /* ── CARDS ── */
+  .cards-section {
+    padding: 1rem 1.5rem 0.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+  }
+  .card.full-width { grid-column: 1 / -1; }
+  .card-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #2d5f8a;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .card-main {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+  }
+  .card-sub {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 0.12rem;
+    line-height: 1.4;
+  }
+  .card-conf {
+    font-size: 0.75rem;
+    color: #888;
+    font-family: 'Courier New', monospace;
+    margin-top: 0.35rem;
+  }
+  .card-warn {
+    font-size: 0.75rem;
+    color: #e05c5c;
+    font-weight: 600;
+    margin-top: 0.4rem;
+  }
+  .card-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .card-link {
+    font-size: 0.78rem;
+    color: #2d5f8a;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 500;
+  }
+  .card-link:hover { text-decoration: underline; }
+
+  /* ── DAYS ── */
+  .days-section {
+    padding: 1.5rem 1.5rem 0.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .days-heading {
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: #1a3a5f;
+    margin-bottom: 0.3rem;
+  }
+  .days-hint {
+    font-size: 0.82rem;
+    color: #999;
+    margin-bottom: 1rem;
+  }
+  .day-accordion {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 0.6rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+    overflow: hidden;
+  }
+  .day-header {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    transition: background 0.15s;
+  }
+  .day-header:hover { background: #f5f3ee; }
+  .day-number {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2d5f8a;
+    min-width: 2rem;
+  }
+  .day-meta { flex: 1; }
+  .day-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .day-weekday {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    font-weight: 600;
+  }
+  .day-date { font-size: 0.8rem; color: #aaa; }
+  .day-name { font-weight: 600; font-size: 0.95rem; color: #1a1a1a; margin-top: 0.1rem; }
+  .day-tagline { font-size: 0.8rem; color: #777; }
+  .day-weather {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 0.8rem;
+    color: #666;
+    gap: 0.1rem;
+    min-width: 65px;
+  }
+  .day-chevron {
+    color: #ccc;
+    transition: transform 0.2s;
+    font-size: 0.8rem;
+  }
+  .day-accordion.open .day-chevron { transform: rotate(180deg); }
+  .day-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid #f0ede8;
+  }
+  .day-accordion.open .day-body { display: block; }
+  .day-body ul { list-style: none; padding: 0; }
+  .day-body li {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f5f3ee;
+    font-size: 0.88rem;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    line-height: 1.5;
+  }
+  .day-body li:last-child { border-bottom: none; }
+  .day-body li strong { color: #1a1a1a; }
+  .day-body a { color: #2d5f8a; font-size: 0.8rem; text-decoration: none; }
+  .day-body a:hover { text-decoration: underline; }
+  .time-tag {
+    font-size: 0.72rem;
+    color: #2d5f8a;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .alert-item {
+    background: #fff8e6;
+    border-left: 3px solid #c9a84c;
+    padding: 0.55rem 0.75rem !important;
+    border-radius: 4px;
+    margin: 0.2rem 0;
+  }
+  .alert-item strong { color: #b8860b !important; }
+  .warn-item {
+    background: #fff2f2;
+    border-left: 3px solid #e05c5c;
+    padding: 0.55rem 0.75rem !important;
+    border-radius: 4px;
+    margin: 0.2rem 0;
+  }
+  .warn-item strong { color: #c0392b !important; }
+
+  /* ── REMEMBER ── */
+  .remember-section {
+    padding: 1rem 1.5rem 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .remember-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .remember-heading {
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    color: #1a3a5f;
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+  .remember-card ul { list-style: none; padding: 0; }
+  .remember-card li {
+    padding: 0.5rem 0;
+    font-size: 0.88rem;
+    border-bottom: 1px solid #f0ede8;
+    color: #333;
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .remember-card li:last-child { border-bottom: none; }
+  .remember-card li::before {
+    content: "•";
+    color: #2d5f8a;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-dates">JUN 25 — JUN 28 · 2026</div>
+  <h1 class="hero-title">Atlanta</h1>
+  <div class="hero-names">Brooke</div>
+  <div class="hero-pills">
+    <span class="hero-pill">✈ 4 days</span>
+    <span class="hero-pill">📍 Georgia</span>
+    <span class="hero-pill">💼 Work Meeting</span>
+  </div>
+</header>
+
+<!-- ═══ DEPARTURE ALERTS ═══ -->
+<div class="alerts-section">
+  <div class="departure-alert">
+    <div class="departure-alert-title">⏰ Leave home by</div>
+    <div class="departure-alert-time">6:00 AM · Thu Jun 25</div>
+    <div class="departure-alert-sub">DL 897 departs SLC at 8:10 AM · arrive airport 2 hrs early · ~20 min drive to SLC</div>
+  </div>
+  <div class="departure-alert">
+    <div class="departure-alert-title">⏰ Leave Tricia's by</div>
+    <div class="departure-alert-time">7:00 AM · Sun Jun 28</div>
+    <div class="departure-alert-sub">DL 663 departs ATL at 11:54 AM · ~3 hr drive to ATL · return Turo by 10:00 AM first</div>
+  </div>
+</div>
+
+<!-- ═══ LOGISTICS CARDS ═══ -->
+<section class="cards-section">
+  <div class="cards-grid">
+
+    <!-- Flight Out -->
+    <div class="card">
+      <div class="card-label">✈ Flight Out</div>
+      <div class="card-main">Delta 897</div>
+      <div class="card-sub">Thursday, June 25, 2026</div>
+      <div class="card-sub">SLC 8:10 AM → ATL 1:53 PM</div>
+      <div class="card-sub">Main Basic (E) · Seat at gate</div>
+      <div class="card-conf">Conf · HTCTGL</div>
+    </div>
+
+    <!-- Flight Home -->
+    <div class="card">
+      <div class="card-label">✈ Flight Home</div>
+      <div class="card-main">Delta 663</div>
+      <div class="card-sub">Sunday, June 28, 2026</div>
+      <div class="card-sub">ATL 11:54 AM → SLC 1:50 PM</div>
+      <div class="card-sub">Main Basic (E) · Seat at gate</div>
+      <div class="card-conf">Conf · HTCTGL</div>
+    </div>
+
+    <!-- Hotel -->
+    <div class="card">
+      <div class="card-label">🏨 Hotel</div>
+      <div class="card-main">Renaissance Atlanta Waverly</div>
+      <div class="card-sub">Thu Jun 25 (check-in after 4 PM) → Fri Jun 26 (check-out by 11 AM)</div>
+      <div class="card-sub">2450 Galleria Pkwy, Atlanta, GA 30339</div>
+      <div class="card-actions">
+        <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=2450+Galleria+Pkwy+Atlanta+GA+30339" target="_blank">🗺 Maps</a>
+        <a class="card-link" href="tel:+17706531234">📞 Call</a>
+      </div>
+    </div>
+
+    <!-- Turo Car -->
+    <div class="card">
+      <div class="card-label">🚗 Turo Rental</div>
+      <div class="card-main">Hyundai Elantra 2020</div>
+      <div class="card-sub">Pickup: Thu Jun 25 · 2:00 PM · ATL Airport (delivery)</div>
+      <div class="card-sub">Return: Sun Jun 28 · 10:00 AM · ATL Airport</div>
+      <div class="card-sub">Host: justin</div>
+      <div class="card-conf">Reservation · #57412406</div>
+      <div class="card-warn">⚠️ Submit required info by Jun 25, 12:00 PM EDT</div>
+      <div class="card-actions">
+        <a class="card-link" href="https://turo.com/reservation/57412406" target="_blank">🔗 View Trip</a>
+        <a class="card-link" href="tel:+18453370353">📞 Host</a>
+      </div>
+    </div>
+
+    <!-- Work Meeting -->
+    <div class="card">
+      <div class="card-label">💼 Work Meeting</div>
+      <div class="card-main">Meeting Venue</div>
+      <div class="card-sub">Thu Jun 25 · 5:00–9:00 PM ET</div>
+      <div class="card-sub">Fri Jun 26 · 8:00 AM–4:00 PM ET</div>
+      <div class="card-sub">400 Galleria Pkwy SE, Suite 100, Atlanta, GA 30339</div>
+      <div class="card-actions">
+        <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=400+Galleria+Pkwy+SE+Suite+100+Atlanta+GA+30339" target="_blank">🗺 Maps</a>
+      </div>
+    </div>
+
+    <!-- Tricia's -->
+    <div class="card">
+      <div class="card-label">🏠 Tricia's (Sister)</div>
+      <div class="card-main">Fri–Sat nights</div>
+      <div class="card-sub">After meeting ends Fri · leave Sun morning for airport</div>
+      <div class="card-sub">5000 Jessie Aycock Circle, Garfield, GA</div>
+      <div class="card-actions">
+        <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=5000+Jessie+Aycock+Circle+Garfield+GA" target="_blank">🗺 Maps</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ THE DAYS ═══ -->
+<section class="days-section">
+  <h2 class="days-heading">The days</h2>
+  <p class="days-hint">Tap any day to expand.</p>
+
+  <!-- DAY 1 — Thursday Jun 25 -->
+  <div class="day-accordion" id="day1">
+    <button class="day-header" onclick="toggleDay('day1')">
+      <span class="day-number">1</span>
+      <div class="day-meta">
+        <div class="day-title-row">
+          <span class="day-weekday">Thursday</span>
+          <span class="day-date">· Jun 25</span>
+        </div>
+        <div class="day-name">Travel Day + Evening Session</div>
+        <div class="day-tagline">SLC → ATL · Pick up car · Check in · Meeting</div>
+      </div>
+      <div class="day-weather">
+        <span>89° / 72°</span>
+        <span>💧40%</span>
+        <span style="font-size:0.7rem">Partly cloudy</span>
+      </div>
+      <span class="day-chevron">▼</span>
+    </button>
+    <div class="day-body">
+      <ul>
+        <li class="alert-item">
+          <strong>⏰ Leave home by 6:00 AM</strong>
+          <span>DL 897 · SLC 8:10 AM departs · arrive airport 2 hrs early</span>
+        </li>
+        <li>
+          <span class="time-tag">8:10 AM MT</span>
+          <strong>Delta 897 departs SLC</strong>
+          <span>Salt Lake City → Atlanta · Main Basic (E) · Seat at gate · Conf: HTCTGL</span>
+        </li>
+        <li>
+          <span class="time-tag">1:53 PM ET</span>
+          <strong>Arrive ATL (Hartsfield-Jackson)</strong>
+          <span>Delta Terminal — pick up Turo on the curb or follow host instructions</span>
+          <a href="https://www.google.com/maps/search/?api=1&query=Hartsfield-Jackson+Atlanta+International+Airport" target="_blank">Open in Maps</a>
+        </li>
+        <li class="warn-item">
+          <strong>⚠️ Turo info must be submitted by 12:00 PM EDT today</strong>
+          <span>Do this before boarding in SLC! <a href="https://turo.com/r/57412406" target="_blank">Submit here</a></span>
+        </li>
+        <li>
+          <span class="time-tag">~2:00 PM ET</span>
+          <strong>Pick up Turo — Hyundai Elantra 2020</strong>
+          <span>ATL Airport delivery · Host: justin · (845) 337-0353 · Reservation #57412406</span>
+          <a href="https://turo.com/reservation/57412406" target="_blank">View trip details</a>
+        </li>
+        <li>
+          <span class="time-tag">~2:30 PM ET</span>
+          <strong>Check in — Renaissance Atlanta Waverly</strong>
+          <span>2450 Galleria Pkwy, Atlanta, GA 30339 · Check-in after 4:00 PM (may be early)</span>
+          <a href="https://www.google.com/maps/search/?api=1&query=2450+Galleria+Pkwy+Atlanta+GA+30339" target="_blank">Open in Maps</a>
+        </li>
+        <li>
+          <span class="time-tag">5:00–9:00 PM ET</span>
+          <strong>Work Meeting — Evening Session</strong>
+          <span>400 Galleria Pkwy SE, Suite 100, Atlanta, GA 30339</span>
+          <a href="https://www.google.com/maps/search/?api=1&query=400+Galleria+Pkwy+SE+Suite+100+Atlanta+GA+30339" target="_blank">Open in Maps</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DAY 2 — Friday Jun 26 -->
+  <div class="day-accordion" id="day2">
+    <button class="day-header" onclick="toggleDay('day2')">
+      <span class="day-number">2</span>
+      <div class="day-meta">
+        <div class="day-title-row">
+          <span class="day-weekday">Friday</span>
+          <span class="day-date">· Jun 26</span>
+        </div>
+        <div class="day-name">Full Day Session → Tricia's</div>
+        <div class="day-tagline">Meeting 8 AM–4 PM · Drive to Garfield · Sister time</div>
+      </div>
+      <div class="day-weather">
+        <span>90° / 73°</span>
+        <span>💧35%</span>
+        <span style="font-size:0.7rem">Mostly sunny</span>
+      </div>
+      <span class="day-chevron">▼</span>
+    </button>
+    <div class="day-body">
+      <ul>
+        <li>
+          <span class="time-tag">By 7:30 AM ET</span>
+          <strong>Hotel checkout</strong>
+          <span>Renaissance Atlanta Waverly · Check out by 11 AM (can leave bags at desk if needed) · Head to meeting early</span>
+        </li>
+        <li>
+          <span class="time-tag">8:00 AM–4:00 PM ET</span>
+          <strong>Work Meeting — Full Day Session</strong>
+          <span>400 Galleria Pkwy SE, Suite 100, Atlanta, GA 30339</span>
+          <a href="https://www.google.com/maps/search/?api=1&query=400+Galleria+Pkwy+SE+Suite+100+Atlanta+GA+30339" target="_blank">Open in Maps</a>
+        </li>
+        <li>
+          <span class="time-tag">~4:00 PM ET</span>
+          <strong>Drive to Tricia's</strong>
+          <span>5000 Jessie Aycock Circle, Garfield, GA · ~3 hrs from Atlanta (via I-20 E)</span>
+          <a href="https://www.google.com/maps/dir/400+Galleria+Pkwy+SE+Atlanta+GA/5000+Jessie+Aycock+Circle+Garfield+GA" target="_blank">Get directions</a>
+        </li>
+        <li>
+          <span class="time-tag">~6:00 PM ET</span>
+          <strong>Arrive at Tricia's 🏠</strong>
+          <span>Friday + Saturday night stay</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DAY 3 — Saturday Jun 27 -->
+  <div class="day-accordion" id="day3">
+    <button class="day-header" onclick="toggleDay('day3')">
+      <span class="day-number">3</span>
+      <div class="day-meta">
+        <div class="day-title-row">
+          <span class="day-weekday">Saturday</span>
+          <span class="day-date">· Jun 27</span>
+        </div>
+        <div class="day-name">Sister Time</div>
+        <div class="day-tagline">Free day in Garfield with Tricia</div>
+      </div>
+      <div class="day-weather">
+        <span>91° / 72°</span>
+        <span>💧30%</span>
+        <span style="font-size:0.7rem">Sunny</span>
+      </div>
+      <span class="day-chevron">▼</span>
+    </button>
+    <div class="day-body">
+      <ul>
+        <li>
+          <strong>Free day at Tricia's 🌿</strong>
+          <span>Enjoy your time with your sister in Garfield, GA</span>
+        </li>
+        <li class="alert-item">
+          <strong>⏰ Leave Tricia's by 7:00 AM</strong>
+          <span>~3 hr drive to ATL · Return Turo by 10:00 AM · DL 663 departs 11:54 AM</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DAY 4 — Sunday Jun 28 -->
+  <div class="day-accordion" id="day4">
+    <button class="day-header" onclick="toggleDay('day4')">
+      <span class="day-number">4</span>
+      <div class="day-meta">
+        <div class="day-title-row">
+          <span class="day-weekday">Sunday</span>
+          <span class="day-date">· Jun 28</span>
+        </div>
+        <div class="day-name">Homeward Bound</div>
+        <div class="day-tagline">Return Turo · ATL → SLC · Home</div>
+      </div>
+      <div class="day-weather">
+        <span>88° / 71°</span>
+        <span>💧25%</span>
+        <span style="font-size:0.7rem">Mostly sunny</span>
+      </div>
+      <span class="day-chevron">▼</span>
+    </button>
+    <div class="day-body">
+      <ul>
+        <li class="alert-item">
+          <strong>⏰ Leave Tricia's by 7:00 AM</strong>
+          <span>~3 hr drive to ATL · Return Turo by 10:00 AM · then check in for 11:54 AM flight</span>
+        </li>
+        <li>
+          <span class="time-tag">10:00 AM ET</span>
+          <strong>Return Turo — Hyundai Elantra</strong>
+          <span>ATL Airport return · Reservation #57412406 · Confirm return location with host justin (845) 337-0353</span>
+        </li>
+        <li>
+          <span class="time-tag">11:54 AM ET</span>
+          <strong>Delta 663 departs ATL</strong>
+          <span>Atlanta → Salt Lake City · Main Basic (E) · Seat at gate · Conf: HTCTGL</span>
+        </li>
+        <li>
+          <span class="time-tag">1:50 PM MT</span>
+          <strong>Arrive SLC ✈ Welcome home!</strong>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ THINGS TO REMEMBER ═══ -->
+<section class="remember-section">
+  <div class="remember-card">
+    <h3 class="remember-heading">Things to remember</h3>
+    <ul>
+      <li>🏠 <strong>Leave home by 6:00 AM</strong> on Thu Jun 25 for 8:10 AM SLC departure</li>
+      <li>⚠️ <strong>Submit Turo required info before boarding</strong> — deadline Jun 25, 12:00 PM EDT: <a href="https://turo.com/r/57412406" target="_blank">turo.com/r/57412406</a></li>
+      <li>🏨 Renaissance Atlanta Waverly · Check-in after 4 PM Thu · Check-out by 11 AM Fri · <a href="https://www.google.com/maps/search/?api=1&query=2450+Galleria+Pkwy+Atlanta+GA+30339" target="_blank">2450 Galleria Pkwy, Atlanta, GA 30339</a></li>
+      <li>💼 Meeting venue: <a href="https://www.google.com/maps/search/?api=1&query=400+Galleria+Pkwy+SE+Suite+100+Atlanta+GA+30339" target="_blank">400 Galleria Pkwy SE, Suite 100, Atlanta, GA 30339</a> · Thu 5–9 PM · Fri 8 AM–4 PM</li>
+      <li>🚗 Turo Hyundai Elantra · Pick up Thu ~2 PM ATL Airport · Return Sun 10:00 AM ATL Airport · Host justin: (845) 337-0353</li>
+      <li>🏠 Tricia's address: <a href="https://www.google.com/maps/search/?api=1&query=5000+Jessie+Aycock+Circle+Garfield+GA" target="_blank">5000 Jessie Aycock Circle, Garfield, GA</a> · ~3 hrs from Atlanta</li>
+      <li>✈ <strong>Leave Tricia's by 7:00 AM</strong> on Sun Jun 28 · Return Turo by 10 AM · DL 663 departs 11:54 AM ATL</li>
+      <li>🎫 Flight conf: <strong style="font-family:monospace">HTCTGL</strong> · Delta 897 out (Thu) · Delta 663 home (Sun)</li>
+      <li>👜 Main Basic ticket — no checked bag included · Carry-on free · First checked bag $45</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  function toggleDay(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+    // Auto-open day 1 on load
+  }
+  // Open day 1 by default
+  document.getElementById('day1').classList.add('open');
+</script>
+
+</body>
+</html>
